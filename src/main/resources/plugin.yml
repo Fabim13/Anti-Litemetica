@@ -1,0 +1,23 @@
+name: AntiPrinter
+version: "${version}"
+main: de.fabi.antiprinter.AntiPrinterPlugin
+description: Blockiert automatisches Bauen mit Litematica Printer
+author: Fabi
+api-version: '26.3'
+
+commands:
+  antiprinter:
+    description: AntiPrinter verwalten
+    usage: /antiprinter <reload|status <Spieler>>
+    permission: antiprinter.admin
+
+permissions:
+  antiprinter.admin:
+    description: Darf /antiprinter benutzen
+    default: op
+  antiprinter.notify:
+    description: Bekommt Meldungen über erkannte Spieler
+    default: op
+  antiprinter.bypass:
+    description: Wird nicht geprüft
+    default: false

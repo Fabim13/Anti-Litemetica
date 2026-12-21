@@ -1,0 +1,39 @@
+# AntiPrinter - blockiert Litematica Printer.
+# Nach Änderungen: /antiprinter reload
+
+# Erkennt die exakten Klickpunkte, die Litematica Printer sendet.
+# Echte Spieler treffen diese Punkte praktisch nie. Solche Klicks werden immer blockiert.
+signature-check: true
+
+# Prüft, ob der Spieler den angeklickten Block wirklich ansieht.
+look-check:
+  enabled: true
+  # Erlaubte Abweichung in Grad.
+  tolerance-degrees: 5.0
+  # Ab dieser Abweichung wird sofort blockiert. Darunter wird erst geprüft,
+  # ob sich der Spieler nur schnell umgedreht hat.
+  instant-block-degrees: 45.0
+
+# Maximal gesetzte Blöcke pro Sekunde. 0 = aus.
+max-blocks-per-second: 15
+
+# So viele Auffälligkeiten innerhalb des Zeitfensters gelten als Printer.
+violations:
+  threshold: 3
+  window-seconds: 60
+  # So lange wird danach jeder Klick ohne passende Blickrichtung blockiert.
+  strict-seconds: 30
+
+# Bedrock-Spieler (Geyser/Floodgate) nicht prüfen.
+exempt-bedrock: true
+# Spieler im Kreativmodus nicht prüfen.
+exempt-creative: false
+
+# Konsolenbefehle bei Erkennung, höchstens einmal pro strict-seconds.
+# Beispiel: "kick {player} Litematica Printer ist hier nicht erlaubt"
+commands: []
+
+# Texte im MiniMessage-Format. Leer = keine Nachricht.
+messages:
+  player: "<red>Litematica Printer ist auf diesem Server nicht erlaubt."
+  staff: "<gray>[<red>AntiPrinter</red>]</gray> <yellow>{player}</yellow> benutzt vermutlich einen Printer <gray>({reason})"
