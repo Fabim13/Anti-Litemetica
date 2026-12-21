@@ -1,65 +1,37 @@
 package de.fabi.antiprinter;
 
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
-import java.util.UUID;
+import org.bukkit.block.Block;
 
 /** Per-player state. Main thread only. */
 final class PlayerData {
 
-    /** A click that missed the view direction and waits for the next rotation packets. */
-    static final class PendingClick {
-        final UUID world;
-        final int x;
-        final int y;
-        final int z;
-        int ticksLeft = 4;
-        boolean cleared;
+    private static final long BREAK_MEMORY_MILLIS = 1000L;
 
-        PendingClick(UUID world, int x, int y, int z) {
-            this.world = world;
-            this.x = x;
-            this.y = y;
-            this.z = z;
-        }
-    }
-
-    final List<PendingClick> pending = new ArrayList<>();
-    final Deque<Long> violations = new ArrayDeque<>();
-    final Deque<Long> placements = new ArrayDeque<>();
-    long strictUntil;
+    private final Deque<Long> blockedClicks = new ArrayDeque<>();
+    private Block lastBroken;
+    private long lastBrokenAt;
     long nextPlayerMessage;
+    long nextReport;
 
-    boolean isStrict(long now) {
-        return now < strictUntil;
+    void addBlockedClick(long now) {
+        blockedClicks.addLast(now);
     }
 
-    /** Adds a violation and returns how many lie within the window. */
-    int addViolation(long now, long windowMillis) {
-        violations.addLast(now);
-        return countViolations(now, windowMillis);
-    }
-
-    int countViolations(long now, long windowMillis) {
-        prune(violations, now - windowMillis);
-        return violations.size();
-    }
-
-    /** Returns false if another placement would exceed the limit. */
-    boolean tryPlace(long now, int maxPerSecond) {
-        prune(placements, now - 1000L);
-        if (placements.size() >= maxPerSecond) {
-            return false;
+    int countBlockedClicks(long now, long windowMillis) {
+        while (!blockedClicks.isEmpty() && blockedClicks.peekFirst() <= now - windowMillis) {
+            blockedClicks.removeFirst();
         }
-        placements.addLast(now);
-        return true;
+        return blockedClicks.size();
     }
 
-    private static void prune(Deque<Long> times, long oldest) {
-        while (!times.isEmpty() && times.peekFirst() <= oldest) {
-            times.removeFirst();
-        }
+    void rememberBroken(Block block, long now) {
+        lastBroken = block;
+        lastBrokenAt = now;
+    }
+
+    boolean hasJustBroken(Block block, long now) {
+        return block.equals(lastBroken) && now - lastBrokenAt <= BREAK_MEMORY_MILLIS;
     }
 }

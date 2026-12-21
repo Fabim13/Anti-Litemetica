@@ -6,13 +6,21 @@ Litematica selbst (Baupläne anzeigen) bleibt nutzbar.
 
 ## Installation
 
-`AntiPrinter-1.0.0.jar` in den Ordner `plugins` legen und den Server neu starten. Benötigt Java 25.
+`AntiPrinter-1.1.0.jar` in den Ordner `plugins` legen und den Server neu starten. Benötigt Java 25.
 
 ## Erkennung
 
-- **Klickmuster:** Der Printer klickt berechnete Punkte, die immer auf einem 0,25-Raster im Block liegen.
-- **Blickrichtung:** Der Spieler muss den angeklickten Block ansehen. Schnelle Drehungen werden berücksichtigt.
-- **Tempo:** Höchstens 15 gesetzte Blöcke pro Sekunde.
+Der Printer zielt nicht, sondern berechnet seine Klickpunkte: die Mitte des Blocks, die Mitte der
+Fläche oder exakt 0,25 und 0,75. Nur solche Klicks werden abgebrochen. Tempo und Blickrichtung
+spielen keine Rolle, normales Bauen bleibt unverändert.
+
+Bewusst erlaubt sind:
+
+- Klicks senkrecht nach oben oder unten, wenn der Spieler genau in der Blockmitte steht
+- „Break Replace“ von Tweakeroo
+- Klicks mit der Nebenhand (der Printer benutzt nur die Haupthand)
+- Litematica Easy Place in der Standardeinstellung. Mit den Optionen `easyPlacePostRewrite` und
+  `easyPlaceClickAdjacent` zusammen klickt es teilweise dieselben Punkte und wird dann blockiert.
 
 Alle Werte stehen in `plugins/AntiPrinter/config.yml`.
 
@@ -21,7 +29,7 @@ Alle Werte stehen in `plugins/AntiPrinter/config.yml`.
 | Befehl | Zweck |
 | --- | --- |
 | `/antiprinter reload` | Konfiguration neu laden |
-| `/antiprinter status <Spieler>` | Auffälligkeiten anzeigen |
+| `/antiprinter status <Spieler>` | Blockierte Klicks anzeigen |
 
 | Recht | Standard | Zweck |
 | --- | --- | --- |

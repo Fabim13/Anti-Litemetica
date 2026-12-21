@@ -21,7 +21,6 @@ public final class AntiPrinterPlugin extends JavaPlugin {
         settings = Settings.load(getConfig());
         listener = new PrinterListener(this);
         getServer().getPluginManager().registerEvents(listener, this);
-        getServer().getScheduler().runTaskTimer(this, listener::tick, 1L, 1L);
     }
 
     Settings settings() {
@@ -42,9 +41,9 @@ public final class AntiPrinterPlugin extends JavaPlugin {
                 sender.sendMessage(Component.text("Spieler nicht gefunden.", NamedTextColor.RED));
                 return true;
             }
-            sender.sendMessage(Component.text(player.getName() + ": " + listener.violations(player)
-                + " Auffälligkeiten, wird gerade "
-                + (listener.isStrict(player) ? "streng geprüft." : "normal geprüft."), NamedTextColor.YELLOW));
+            sender.sendMessage(Component.text(player.getName() + ": " + listener.blockedClicks(player)
+                + " blockierte Printer-Klicks in den letzten " + settings.windowMillis() / 1000L
+                + " Sekunden.", NamedTextColor.YELLOW));
             return true;
         }
         return false;
