@@ -6,7 +6,7 @@ Litematica selbst (Baupläne anzeigen) bleibt nutzbar.
 
 ## Installation
 
-`AntiPrinter-1.1.0.jar` in den Ordner `plugins` legen und den Server neu starten. Benötigt Java 25.
+[AntiPrinter-1.1.0.jar](AntiPrinter-1.1.0.jar) herunterladen, in den Ordner `plugins` legen und den Server neu starten. Benötigt Java 25.
 
 ## Erkennung
 
